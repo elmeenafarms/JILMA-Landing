@@ -1,0 +1,9 @@
+export { Header } from "./Header";
+export { HeroSection } from "./HeroSection";
+export { ServicesSection } from "./ServicesSection";
+export { MarketplaceSection } from "./MarketplaceSection";
+export { TestimonialsSection } from "./TestimonialsSection";
+export { AboutSection } from "./AboutSection";
+export { CTASection } from "./CTASection";
+export { Footer } from "./Footer";
+export { ScrollToTop } from "./ScrollToTop";
