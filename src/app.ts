@@ -2,15 +2,15 @@ export const SEO_CONFIG = {
   description:
     "The official livestock registry for Jigawa State — built for farmers, organisations, and researchers.",
   fullName: "Jigawa State Livestock Management System",
-  name: "JLMS",
+  name: "JILMA",
   slogan: "Transforming Livstock Management Through Digital Innovation",
 };
 
 export const SYSTEM_CONFIG = {
   redirectAfterSignIn: "/dashboard",
   redirectAfterSignUp: "/dashboard/uploads",
-  repoName: "JLMS",
-  repoOwner: "JLMS",
+  repoName: "JILMA",
+  repoOwner: "JILMA",
   repoStars: true,
 };
 
