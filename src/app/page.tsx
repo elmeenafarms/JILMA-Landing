@@ -1,43 +1,42 @@
-// src/app/page.tsx
+// src/app/page.client.tsx
 "use client";
 
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import {
-  Sprout,
-  PawPrint,
-  Milk,
-  Egg,
-  ClipboardList,
-  FlaskConical,
-  Store,
-  BarChart3,
-  Shield,
-  Users,
-  Network,
   ArrowRight,
-  ArrowLeft,
   ArrowUp,
   CheckCircle2,
   MapPin,
   Mail,
-  TrendingUp,
-  Leaf,
-  BookOpenCheck,
-  Home as HomeIcon,
+  Building2,
+  Stethoscope,
+  Warehouse,
+  HandCoins,
+  GraduationCap,
+  HeartPulse,
+  Phone,
+  FileText,
+  Megaphone,
+  Scale,
+  Landmark,
+  Dna,
+  Beef,
+  Milk,
+  Store,
+  Users,
+  Shield,
+  Database,
+  QrCode,
+  BarChart3,
+  Network,
   Layers,
-  Code2,
-  Terminal,
-  Webhook,
-  Download,
   KeyRound,
-  FileJson,
 } from "lucide-react";
-import { SYSTEM_CONFIG } from "~/lib/config";
 
 // ============================================================
-// BRAND
+// BRAND — Ministry palette
 // ============================================================
 
 const BRAND = {
@@ -51,27 +50,29 @@ const BRAND = {
   black: "#111827",
   border: "#E5E7EB",
   body: "#4B5563",
-  // Footer / dark sections — tinted from the brand so the palette stays coherent
   footerBg: "#0f1a13",
+  gold: "#a4823c",
+  goldLight: "#f5eddc",
 };
 
-/** Brand strings, sourced from config so the landing page and the
- *  rest of the app stay in lockstep when the platform is rebranded. */
-const APP_NAME = SYSTEM_CONFIG.name ?? "JLMS";
-const APP_FULL_NAME =
-  SYSTEM_CONFIG.fullName ?? "Jigawa Livestock Management System";
-const APP_TAGLINE =
-  SYSTEM_CONFIG.tagline ?? "Smart Agriculture Management Platform";
-const APP_LOGO = SYSTEM_CONFIG.logo || "/uploads/logo.webp";
-const APP_SUPPORT_EMAIL = SYSTEM_CONFIG.supportEmail ?? "support@jlms.ng";
-const APP_DEVELOPER_URL = SYSTEM_CONFIG.developerUrl ?? "/developers";
+const APP_NAME = "Jigawa State Ministry of Livestock Development";
+const APP_SHORT = "JMLD";
+const APP_FULL_NAME = "Jigawa State Ministry of Livestock Development";
+const APP_LOGO = "/uploads/logo.webp";
+const APP_SUPPORT_EMAIL = "";
+const APP_PHONE = "+234";
+const APP_ADDRESS = "New Secretariat Complex, 3 Arms Zone, Dutse, Jigawa State";
+
+const JILMA_NAME = "Jigawa State Ministry of Livestock Development";
+const JILMA_FULL = "Jigawa State Ministry of Livestock Development";
+const JILMA_URL = "https://jilma.jigawastate.gov.ng";
 
 function cn(...classes: (string | boolean | undefined)[]) {
   return classes.filter(Boolean).join(" ");
 }
 
 // ============================================================
-// BRAND MARK — real logo, sourced from config
+// BRAND MARK
 // ============================================================
 
 function BrandMark({ size = 40 }: { size?: number }) {
@@ -82,7 +83,7 @@ function BrandMark({ size = 40 }: { size?: number }) {
     >
       <Image
         src={APP_LOGO}
-        alt={`${APP_NAME} logo`}
+        alt={`${APP_SHORT} logo`}
         width={size}
         height={size}
         className="object-contain"
@@ -221,6 +222,40 @@ function Button({
 }
 
 // ============================================================
+// GOVERNMENT BANNER
+// ============================================================
+
+function GovernmentBanner() {
+  return (
+    <div
+      className="text-white text-xs"
+      style={{ backgroundColor: BRAND.greenDark }}
+    >
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="flex h-9 items-center justify-between">
+          <div className="flex items-center gap-2">
+            <Landmark className="h-3.5 w-3.5" style={{ color: BRAND.greenTint }} />
+            <span className="font-medium">
+              An official website of the Jigawa State Government
+            </span>
+          </div>
+          <div className="hidden sm:flex items-center gap-4 text-white/80">
+            <span className="flex items-center gap-1">
+              <Phone className="h-3 w-3" />
+              {APP_PHONE}
+            </span>
+            <span className="flex items-center gap-1">
+              <Mail className="h-3 w-3" />
+              {APP_SUPPORT_EMAIL}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ============================================================
 // HEADER
 // ============================================================
 
@@ -242,10 +277,11 @@ function Header() {
   }, [mobileOpen]);
 
   const navLinks = [
-    { href: "#features", name: "Features" },
-    { href: "#how", name: "How it works" },
-    { href: "#developers", name: "Developers" },
-    { href: "#trust", name: "Security" },
+    { href: "#mandate", name: "Mandate" },
+    { href: "#jilma", name: "JILMA" },
+    { href: "#services", name: "Programmes" },
+    { href: "#ranches", name: "Ranches" },
+    { href: "#news", name: "News" },
     { href: "#contact", name: "Contact" },
   ];
 
@@ -255,19 +291,24 @@ function Header() {
         "sticky top-0 z-50 w-full border-b transition-all duration-300",
         scrolled
           ? "bg-white/95 backdrop-blur-md shadow-md border-gray-200/80 py-2"
-          : "bg-white/80 backdrop-blur-sm border-transparent py-4",
+          : "bg-white/90 backdrop-blur-sm border-transparent py-3",
       )}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex h-14 items-center justify-between gap-4">
+        <div className="flex h-16 items-center justify-between gap-4">
           <div className="flex items-center space-x-8">
             <Link
-              className="group flex items-center space-x-2.5 text-2xl font-extrabold tracking-tight"
+              className="group flex items-center space-x-3"
               style={{ color: BRAND.greenDark }}
               href="/"
             >
-              <BrandMark size={40} />
-              <span className="hidden sm:inline">{APP_NAME}</span>
+              <BrandMark size={44} />
+              <div className="flex flex-col leading-tight">
+                <span className="text-sm font-bold">Jigawa State</span>
+                <span className="text-[10px] font-medium uppercase tracking-wider text-gray-500">
+                  Ministry of Livestock Development
+                </span>
+              </div>
             </Link>
 
             <nav className="hidden lg:flex items-center space-x-1">
@@ -294,12 +335,12 @@ function Header() {
           </div>
 
           <div className="hidden md:flex items-center space-x-3">
-            <Link href="http://localhost:3000/">
+            <Link href="#contact">
               <Button size="sm" variant="ghost" className="font-semibold">
-                Sign in
+                Contact
               </Button>
             </Link>
-            <Link href="http://localhost:3000/">
+            <Link href={JILMA_URL} target="_blank" rel="noopener noreferrer">
               <Button
                 size="sm"
                 variant="primary"
@@ -308,7 +349,7 @@ function Header() {
                 }
                 className="group"
               >
-                Get started
+                JILMA
               </Button>
             </Link>
           </div>
@@ -352,18 +393,23 @@ function Header() {
               </Link>
             ))}
             <div className="pt-3 mt-2 border-t border-gray-100 flex flex-col gap-2">
-              <Link href="/login" onClick={() => setMobileOpen(false)}>
+              <Link href="#contact" onClick={() => setMobileOpen(false)}>
                 <Button variant="outline" fullWidth>
-                  Sign in
+                  Contact the ministry
                 </Button>
               </Link>
-              <Link href="/signup" onClick={() => setMobileOpen(false)}>
+              <Link
+                href={JILMA_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setMobileOpen(false)}
+              >
                 <Button
                   variant="primary"
                   fullWidth
                   rightIcon={<ArrowRight className="ml-2 h-4 w-4" />}
                 >
-                  Get started
+                  JILMA
                 </Button>
               </Link>
             </div>
@@ -375,83 +421,78 @@ function Header() {
 }
 
 // ============================================================
-// LIVESTOCK SVG BACKGROUND
+// HERO — background carousel + JILMA button
 // ============================================================
 
-// NOTE: SVG data-URI uses %231e3324 = #1e3324 (brand green).
-const LIVESTOCK_PATTERN = `url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'><g fill='%231e3324' opacity='0.055'><path d='M30 40c-4 0-7 1-9 3-2 1-3 3-3 6v10c0 2 1 4 3 5v6c0 1 1 2 2 2s2-1 2-2v-5h10v5c0 1 1 2 2 2s2-1 2-2v-6c2-1 3-3 3-5V49c0-3-1-5-3-6-2-2-5-3-9-3zM25 34c-1 0-2 1-2 2s1 2 2 2 2-1 2-2-1-2-2-2zm10 0c-1 0-2 1-2 2s1 2 2 2 2-1 2-2-1-2-2-2z'/><path d='M90 80c-2 0-3 1-3 2-1 1-1 2-1 3v5c0 1 0 2 1 2v3c0 1 0 1 1 1s1 0 1-1v-2h5v2c0 1 0 1 1 1s1 0 1-1v-3c1 0 1-1 1-2v-5c0-1 0-2-1-3 0-1-1-2-3-2z'/><circle cx='80' cy='40' r='3'/><circle cx='88' cy='40' r='3'/><circle cx='84' cy='44' r='2'/><ellipse cx='40' cy='90' rx='4' ry='2'/><ellipse cx='40' cy='96' rx='3' ry='2'/></g></svg>")`;
-
-// ============================================================
-// HERO CAROUSEL
-// ============================================================
-
-interface Slide {
-  src: string;
-  alt: string;
-  title: string;
-  subtitle: string;
-}
-
-const SLIDES: Slide[] = [
+const HERO_SLIDES = [
   {
-    src: "https://images.unsplash.com/photo-1500595046743-cd271d694d30?auto=format&fit=crop&w=1200&q=80",
+    src: "https://images.unsplash.com/photo-1500595046743-cd271d694d30?auto=format&fit=crop&w=2000&q=80",
     alt: "Cattle grazing in an open pasture at golden hour",
-    title: "Cattle, goats, sheep, camels",
-    subtitle:
-      "Ruminant herds registered, tagged, and tracked from birth to sale.",
   },
   {
-    src: "https://images.unsplash.com/photo-1612170153139-6f881ff067e0?auto=format&fit=crop&w=1200&q=80",
+    src: "https://images.unsplash.com/photo-1612170153139-6f881ff067e0?auto=format&fit=crop&w=2000&q=80",
     alt: "Free-range poultry in a farmyard",
-    title: "Chickens, ducks, guinea fowl, turkeys",
-    subtitle:
-      "Poultry flocks counted and kept current, with egg collection logged per session.",
   },
   {
-    src: "https://images.unsplash.com/photo-1546445317-29f4545e9d53?auto=format&fit=crop&w=1200&q=80",
+    src: "https://images.unsplash.com/photo-1546445317-29f4545e9d53?auto=format&fit=crop&w=2000&q=80",
     alt: "Calf standing with a cow in the field",
-    title: "Fish, pigs, rabbits, horses",
-    subtitle:
-      "Every species the platform supports, each with its own production surface.",
   },
 ];
 
-function HeroCarousel() {
+function HeroSection() {
   const [index, setIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
-  const total = SLIDES.length;
+  const total = HERO_SLIDES.length;
 
   useEffect(() => {
-    if (paused) return;
     timerRef.current = setInterval(() => {
       setIndex((i) => (i + 1) % total);
-    }, 5000);
+    }, 6000);
     return () => {
       if (timerRef.current) clearInterval(timerRef.current);
     };
-  }, [paused, total]);
+  }, [total]);
 
-  const go = (next: number) => {
-    setIndex((next + total) % total);
-  };
+  const whatWeDo = [
+    {
+      icon: FileText,
+      title: "Policy formulation",
+      description:
+        "Developing and implementing livestock policies, strategies, and regulations for the state.",
+    },
+    {
+      icon: Stethoscope,
+      title: "Animal health services",
+      description:
+        "Preventing and controlling livestock diseases through veterinary clinics, vaccination, and surveillance.",
+    },
+    {
+      icon: Dna,
+      title: "Breeding and improvement",
+      description:
+        "Operating breeding centres and improvement programmes to raise productivity of local breeds.",
+    },
+    {
+      icon: Warehouse,
+      title: "Ranch development",
+      description:
+        "Planning, developing, and managing grazing reserves and modern ranches across the state.",
+    },
+  ];
 
   return (
-    <div
-      className="relative rounded-3xl overflow-hidden shadow-2xl"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-    >
-      <div className="relative aspect-[4/5] sm:aspect-[4/3] lg:aspect-[4/5] w-full bg-gray-100">
-        {SLIDES.map((slide, i) => {
+    <section className="relative overflow-hidden min-h-[600px] lg:min-h-[680px]">
+      {/* Background carousel */}
+      <div className="absolute inset-0">
+        {HERO_SLIDES.map((slide, i) => {
           const active = i === index;
           return (
             <div
               key={slide.src}
               className={cn(
-                "absolute inset-0 transition-opacity duration-700 ease-in-out",
-                active ? "opacity-100 z-10" : "opacity-0 z-0 pointer-events-none",
+                "absolute inset-0 transition-opacity duration-1000 ease-in-out",
+                active ? "opacity-100 z-10" : "opacity-0 z-0",
               )}
               aria-hidden={!active}
             >
@@ -460,490 +501,243 @@ function HeroCarousel() {
                 alt={slide.alt}
                 fill
                 priority={i === 0}
-                sizes="(max-width: 1024px) 100vw, 50vw"
+                sizes="100vw"
                 className="object-cover"
               />
             </div>
           );
         })}
 
-        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-black/55 to-transparent z-10 pointer-events-none" />
-
-        <div className="absolute left-4 right-4 bottom-4 z-20">
-          <div
-            className="inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-[11px] font-medium text-white backdrop-blur-md mb-2"
-            style={{ backgroundColor: "rgba(30,51,36,0.9)" }}
-          >
-            <PawPrint className="h-3 w-3" />
-            {SLIDES[index].title}
-          </div>
-          <p className="text-sm text-white/95 max-w-sm drop-shadow-sm">
-            {SLIDES[index].subtitle}
-          </p>
-        </div>
-
-        <button
-          type="button"
-          onClick={() => go(index - 1)}
-          className="absolute left-3 top-1/2 -translate-y-1/2 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-white/85 text-gray-800 shadow-md opacity-0 hover:opacity-100 focus-visible:opacity-100 transition-opacity duration-300"
-          aria-label="Previous slide"
-        >
-          <ArrowLeft className="h-4 w-4" />
-        </button>
-        <button
-          type="button"
-          onClick={() => go(index + 1)}
-          className="absolute right-3 top-1/2 -translate-y-1/2 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-white/85 text-gray-800 shadow-md opacity-0 hover:opacity-100 focus-visible:opacity-100 transition-opacity duration-300"
-          aria-label="Next slide"
-        >
-          <ArrowRight className="h-4 w-4" />
-        </button>
+        {/* Dark green overlay for legibility */}
+        <div
+          className="absolute inset-0 z-20"
+          style={{
+            background:
+              "linear-gradient(105deg, rgba(15,26,19,0.92) 0%, rgba(15,26,19,0.78) 35%, rgba(15,26,19,0.45) 65%, rgba(15,26,19,0.25) 100%)",
+          }}
+        />
       </div>
 
-      <div className="absolute inset-x-0 bottom-2 z-20 flex justify-center gap-1.5">
-        {SLIDES.map((_, i) => (
+      {/* Content */}
+      <div className="relative z-30 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid lg:grid-cols-12 gap-12 items-center py-16 md:py-24 min-h-[600px] lg:min-h-[680px]">
+          {/* Left: institutional copy */}
+          <div className="lg:col-span-6 space-y-8">
+            <div className="space-y-5">
+              {/* <div
+                className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-medium"
+                style={{
+                  backgroundColor: "rgba(200,214,203,0.15)",
+                  color: BRAND.greenTint,
+                  border: `1px solid rgba(200,214,203,0.3)`,
+                }}
+              >
+                <Building2 className="h-3.5 w-3.5" />
+                Jigawa State Government · Ministry of Livestock Development
+              </div> */}
+
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.1]">
+                Building a modern{" "}
+                <span style={{ color: BRAND.greenTint }}>livestock economy</span>{" "}
+                for Jigawa State
+              </h1>
+
+              <p className="text-lg sm:text-xl text-white/90 max-w-2xl leading-relaxed">
+                The Ministry of Livestock Development is responsible for
+                formulating and implementing policies on livestock production,
+                animal health, ranching, breeding, and the development of the
+                livestock value chain across Jigawa State.
+              </p>
+            </div>
+
+            {/* Single JILMA button */}
+            <div className="flex flex-wrap gap-4">
+              <Link
+                href={JILMA_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Button
+                  size="lg"
+                  variant="white"
+                  className="min-w-[200px] group"
+                >
+                  <Database className="mr-2 h-4 w-4" />
+                  JILMA
+                  <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                </Button>
+              </Link>
+            </div>
+
+            {/* Commissioner's note */}
+            <div
+              className="rounded-xl p-5 max-w-xl backdrop-blur-sm"
+              style={{
+                backgroundColor: "rgba(255,255,255,0.08)",
+                border: "1px solid rgba(255,255,255,0.15)",
+              }}
+            >
+              <div className="flex items-start gap-3">
+                <div
+                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-sm font-bold"
+                  style={{
+                    backgroundColor: BRAND.greenTint,
+                    color: BRAND.greenDark,
+                  }}
+                >
+                  SA
+                </div>
+                <div>
+                  <p className="text-sm text-white/90 italic leading-relaxed">
+                    &ldquo;Our goal is to transform livestock from a
+                    subsistence activity into a modern, profitable, and
+                    sustainable industry — one that creates jobs, feeds our
+                    people, and keeps livestock wealth in Jigawa.&rdquo;
+                  </p>
+                  <p className="mt-2 text-xs text-white/60">
+                    Prof. Salim Abdulrahman · Honourable Commissioner
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Right: "What we do" — mandate at a glance */}
+          <div className="lg:col-span-6 lg:pl-8">
+            <div
+              className="rounded-2xl p-6 backdrop-blur-md"
+              style={{
+                backgroundColor: "rgba(15,26,19,0.55)",
+                border: "1px solid rgba(255,255,255,0.12)",
+              }}
+            >
+              <div className="flex items-center gap-2 mb-5">
+                <FileText
+                  className="h-4 w-4"
+                  style={{ color: BRAND.greenTint }}
+                />
+                <span className="text-xs font-semibold uppercase tracking-wider text-white/80">
+                  What we do
+                </span>
+              </div>
+
+              <div className="space-y-3">
+                {whatWeDo.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <div
+                      key={item.title}
+                      className="flex items-start gap-3 rounded-xl p-3.5 transition-colors"
+                      style={{
+                        backgroundColor: "rgba(255,255,255,0.06)",
+                        border: "1px solid rgba(255,255,255,0.08)",
+                      }}
+                    >
+                      <div
+                        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg"
+                        style={{
+                          backgroundColor: "rgba(200,214,203,0.15)",
+                          color: BRAND.greenTint,
+                        }}
+                      >
+                        <Icon className="h-4 w-4" />
+                      </div>
+                      <div className="min-w-0">
+                        <div className="text-sm font-semibold text-white leading-tight">
+                          {item.title}
+                        </div>
+                        <p className="mt-1 text-xs text-white/70 leading-snug">
+                          {item.description}
+                        </p>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              <Link
+                href="#services"
+                className="mt-5 inline-flex items-center gap-1 text-xs font-medium hover:gap-2 transition-all"
+                style={{ color: BRAND.greenTint }}
+              >
+                View all programmes
+                <ArrowRight className="h-3 w-3" />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Carousel indicator dots */}
+      <div className="absolute inset-x-0 bottom-6 z-30 flex justify-center gap-2">
+        {HERO_SLIDES.map((_, i) => (
           <button
             key={i}
             type="button"
-            onClick={() => go(i)}
+            onClick={() => setIndex(i)}
             className="h-1.5 rounded-full transition-all duration-300"
             style={{
-              width: i === index ? "22px" : "8px",
+              width: i === index ? "28px" : "10px",
               backgroundColor:
-                i === index ? BRAND.green : "rgba(255,255,255,0.55)",
+                i === index ? BRAND.greenTint : "rgba(255,255,255,0.4)",
             }}
             aria-label={`Go to slide ${i + 1}`}
             aria-current={i === index}
           />
         ))}
       </div>
-    </div>
-  );
-}
-
-// ============================================================
-// PUBLIC STATS — live counts for the hero
-// ============================================================
-
-interface PlatformStats {
-  animals: number | null;
-  users: number | null;
-  farms: number | null;
-}
-
-const EMPTY_STATS: PlatformStats = { animals: null, users: null, farms: null };
-
-function usePlatformStats(): { stats: PlatformStats; loading: boolean } {
-  const [stats, setStats] = useState<PlatformStats>(EMPTY_STATS);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    let cancelled = false;
-
-    fetch("/api/stats", { cache: "no-store" })
-      .then((res) => (res.ok ? res.json() : Promise.reject(res.status)))
-      .then((data: Partial<PlatformStats>) => {
-        if (cancelled) return;
-        setStats({
-          animals: typeof data.animals === "number" ? data.animals : null,
-          users: typeof data.users === "number" ? data.users : null,
-          farms: typeof data.farms === "number" ? data.farms : null,
-        });
-      })
-      .catch(() => {
-        // silent — keep placeholders on error
-      })
-      .finally(() => {
-        if (!cancelled) setLoading(false);
-      });
-
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
-  return { stats, loading };
-}
-
-/** Format a count for display: 1,204 · 12.3K · 4.5M */
-function formatCount(n: number | null): string {
-  if (n === null) return "—";
-  if (n < 1000) return n.toLocaleString();
-  if (n < 1_000_000) {
-    const v = n / 1000;
-    return `${v >= 100 ? Math.round(v) : v.toFixed(1).replace(/\.0$/, "")}K`;
-  }
-  const v = n / 1_000_000;
-  return `${v >= 100 ? Math.round(v) : v.toFixed(1).replace(/\.0$/, "")}M`;
-}
-
-// ============================================================
-// HERO STATS — live counts (animals, users, farms)
-// ============================================================
-
-function HeroStats() {
-  const { stats, loading } = usePlatformStats();
-
-  const items = [
-    { label: "Animals registered", value: stats.animals },
-    { label: "Users on the platform", value: stats.users },
-    { label: "Farms on the registry", value: stats.farms },
-  ];
-
-  return (
-    <div className="grid grid-cols-3 gap-6 pt-8 border-t border-gray-100">
-      {items.map((item) => (
-        <div key={item.label} className="min-w-0">
-          <div
-            className={cn(
-              "text-2xl font-bold text-gray-900 tabular-nums transition-opacity duration-300",
-              loading ? "opacity-40 animate-pulse" : "opacity-100",
-            )}
-          >
-            {loading ? "…" : formatCount(item.value)}
-          </div>
-          <div className="text-xs text-gray-600 truncate">{item.label}</div>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-// ============================================================
-// HERO
-// ============================================================
-
-function HeroSection() {
-  return (
-    <section className="relative bg-white pt-20 pb-16 md:pt-24 md:pb-20 overflow-hidden">
-      <div className="absolute inset-0 pointer-events-none">
-        <div
-          className="absolute inset-0"
-          style={{
-            backgroundImage: LIVESTOCK_PATTERN,
-            backgroundSize: "120px 120px",
-          }}
-        />
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "radial-gradient(ellipse 70% 55% at 50% 0%, rgba(30,51,36,0.10), rgba(30,51,36,0.02) 55%, transparent 85%)",
-          }}
-        />
-      </div>
-
-      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          <div className="space-y-8">
-            <div className="space-y-4">
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-gray-900">
-                Every animal, every farm,{" "}
-                <span style={{ color: BRAND.green }}>one record</span>
-              </h1>
-              <p className="text-lg text-gray-600 max-w-2xl">
-                {APP_NAME} brings livestock records, farms and units, production
-                (milk, eggs), forage data, marketplace listings, and
-                traceability into one platform — built for farmers,
-                cooperatives, and researchers across Jigawa State.
-              </p>
-            </div>
-
-            <div className="flex flex-wrap gap-4">
-              <Link href="/signup">
-                <Button
-                  size="lg"
-                  variant="primary"
-                  className="min-w-[160px] group"
-                >
-                  Create an account
-                  <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-                </Button>
-              </Link>
-              <Link href="/login">
-                <Button size="lg" variant="outline" className="min-w-[160px]">
-                  Sign in
-                </Button>
-              </Link>
-            </div>
-
-            <HeroStats />
-          </div>
-
-          <div className="relative">
-            <div
-              className="absolute -inset-6 rounded-[2.5rem] -z-0"
-              style={{
-                background:
-                  "linear-gradient(135deg, rgba(30,51,36,0.20), rgba(30,51,36,0.02) 60%, rgba(30,51,36,0.14))",
-                filter: "blur(28px)",
-              }}
-            />
-            <HeroCarousel />
-          </div>
-        </div>
-
-        <div className="flex flex-wrap justify-center gap-3 mt-16">
-          {[
-            "Animal registry",
-            "Farms & units",
-            "Milk & eggs",
-            "Forage Atlas",
-            "Marketplace",
-            "Affiliation network",
-            "Traceability",
-            "Open API",
-          ].map((feature) => (
-            <div
-              key={feature}
-              className="px-4 py-2 rounded-full text-sm text-gray-600 backdrop-blur-sm"
-              style={{ backgroundColor: "rgba(255,255,255,0.7)" }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.backgroundColor = BRAND.greenLight;
-                e.currentTarget.style.color = BRAND.greenDark;
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.backgroundColor = "rgba(255,255,255,0.7)";
-                e.currentTarget.style.color = BRAND.body;
-              }}
-            >
-              {feature}
-            </div>
-          ))}
-        </div>
-      </div>
     </section>
   );
 }
 
 // ============================================================
-// FEATURES
+// JILMA SECTION
 // ============================================================
 
-function FeaturesSection() {
-  const features = [
+function JilmaSection() {
+  const capabilities = [
     {
-      icon: Sprout,
-      title: "Farms & units",
-      description:
-        "Register farms, split them into units (ranches, poultry houses, ponds, or generic management units), and keep the whole physical operation in one view.",
-      color: "#1e3324",
-      tint: "#e9efe9",
-    },
-    {
-      icon: PawPrint,
+      icon: Database,
       title: "Animal registry",
       description:
-        "Fourteen species, individual animals or flocks. Visual tags, RFID, NFC, brands, and virtual QR identifiers that resolve to the animal's full record.",
-      color: "#1e3324",
-      tint: "#e9efe9",
+        "Every animal registered with a unique identifier — visual tag, RFID, NFC, brand, or QR code. The registry is the single source of truth for the state's livestock population.",
     },
     {
-      icon: Milk,
-      title: "Milk production",
+      icon: QrCode,
+      title: "Traceability",
       description:
-        "Log milking sessions across the herd — litres, fat, protein, and somatic cell counts — tied to the animal that produced them.",
-      color: "#2196f3",
-      tint: "#e8f2fc",
+        "Every movement, treatment, and sale is recorded against the animal's trail. Exportable for compliance, disease surveillance, and market access.",
     },
     {
-      icon: Egg,
-      title: "Egg collection",
+      icon: Stethoscope,
+      title: "Animal health records",
       description:
-        "Log egg sessions by size, grade, and disposition (sold, hatched, stored). Every record ties back to a specific bird when you want per-bird tracking.",
-      color: "#f59e0b",
-      tint: "#fef5e6",
+        "Vaccination history, treatments, and health events linked to each animal. Supports the ministry's veterinary network across all 27 LGAs.",
     },
     {
-      icon: Leaf,
-      title: "Forage Atlas",
+      icon: BarChart3,
+      title: "Production data",
       description:
-        "Jigawa-specific forage data — species, dry matter, crude protein, seasonal availability — mapped down to LGA level.",
-      color: "#10b981",
-      tint: "#e8f7f0",
-    },
-    {
-      icon: Store,
-      title: "Marketplace",
-      description:
-        "List livestock, forage, feed, milk, and eggs. Make offers, negotiate, and complete orders inside the same tenant that ran the batch.",
-      color: "#1e3324",
-      tint: "#e9efe9",
-    },
-    {
-      icon: ClipboardList,
-      title: "Processing & quality",
-      description:
-        "Log batches by animal, animal lot, or forage lot. Attach quality inspections, certificates, and flagged batches.",
-      color: "#9c27b0",
-      tint: "#f3e8f8",
+        "Milk sessions, egg collections, weights, and breeding records — rolled up from farms and ranches to the ministry dashboard.",
     },
     {
       icon: Network,
       title: "Affiliation network",
       description:
-        "Cooperatives affiliate their members. Institutions affiliate researchers. Access is scoped per affiliation, with data sharing controls.",
-      color: "#6366f1",
-      tint: "#eef0ff",
+        "Cooperatives, institutions, and local governments connected to their members. Access is scoped per affiliation with data-sharing controls.",
     },
     {
-      icon: BookOpenCheck,
-      title: "Registry & traceability",
+      icon: Store,
+      title: "Marketplace",
       description:
-        "Every animal has a public identifier URL with a QR code. Every movement, treatment, and sale is on its trail. Exportable for compliance.",
-      color: "#1e3324",
-      tint: "#e9efe9",
+        "Livestock, forage, feed, milk, and eggs listed and traded within the platform. Offers, orders, and reviews stay inside the same tenant that ran the batch.",
     },
   ];
 
   return (
-    <section id="features" className="py-16 md:py-24 bg-white">
+    <section id="jilma" className="py-16 md:py-24 bg-white">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-            What&apos;s in the platform
-          </h2>
-          <p className="text-lg text-gray-600">
-            Nine modules that cover a livestock operation from registration to
-            traceability, across every species.
-          </p>
-        </div>
-
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {features.map((f) => {
-            const Icon = f.icon;
-            return (
-              <div
-                key={f.title}
-                className="group relative overflow-hidden rounded-2xl bg-white border border-gray-200 p-6 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
-              >
-                <div
-                  className="inline-flex p-3 rounded-xl mb-4"
-                  style={{ backgroundColor: f.tint, color: f.color }}
-                >
-                  <Icon className="h-6 w-6" />
-                </div>
-                <h3 className="text-lg font-bold text-gray-900 mb-2">
-                  {f.title}
-                </h3>
-                <p className="text-sm text-gray-600 leading-relaxed">
-                  {f.description}
-                </p>
-              </div>
-            );
-          })}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-// ============================================================
-// HOW IT WORKS
-// ============================================================
-
-function HowItWorksSection() {
-  const steps = [
-    {
-      n: "1",
-      title: "Create your workspace",
-      description:
-        "Sign up as a farmer, individual, organisation, institution, or researcher. Your workspace is scoped to your organisation and ready in seconds.",
-    },
-    {
-      n: "2",
-      title: "Register farms and units",
-      description:
-        "Add farms and their units. Assign animals to a unit. Every record — health, movement, production — hangs off the unit and the farm.",
-    },
-    {
-      n: "3",
-      title: "Log production",
-      description:
-        "Milking sessions, egg collections, health events, weights, breeding. Each one writes to the animal's record and rolls up to the dashboard.",
-    },
-    {
-      n: "4",
-      title: "Sell and trace",
-      description:
-        "List on the marketplace, receive offers, complete orders. Every animal carries a QR code that resolves to its public trail.",
-    },
-  ];
-
-  return (
-    <section
-      id="how"
-      className="py-16 md:py-24"
-      style={{ backgroundColor: BRAND.greyLight }}
-    >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-            How it works
-          </h2>
-          <p className="text-lg text-gray-600">
-            Four steps from a new workspace to your first sale.
-          </p>
-        </div>
-
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {steps.map((s) => (
-            <div key={s.n} className="relative">
-              <div
-                className="flex h-10 w-10 items-center justify-center rounded-full text-sm font-bold text-white mb-4"
-                style={{ backgroundColor: BRAND.green }}
-              >
-                {s.n}
-              </div>
-              <h3 className="text-lg font-bold text-gray-900 mb-2">
-                {s.title}
-              </h3>
-              <p className="text-sm text-gray-600 leading-relaxed">
-                {s.description}
-              </p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-// ============================================================
-// DEVELOPERS SECTION
-// ============================================================
-
-function DevelopersSection() {
-  const cards = [
-    {
-      icon: Code2,
-      title: "Open REST API",
-      description:
-        "Eleven endpoints covering identity, farms, units, animals, events, health, and RFID scans. Bearer API keys, cursor pagination, consistent JSON errors.",
-      ctaLabel: "Read the API reference",
-      href: "/docs/api",
-    },
-    {
-      icon: KeyRound,
-      title: "Scoped API keys",
-      description:
-        "Generate keys from your dashboard settings. Each key carries only the scopes you grant — read-only, ingest-only, or full write. Rotate or revoke any time.",
-      ctaLabel: "Manage keys",
-      href: "/dashboard/settings/api-keys",
-    },
-    {
-      icon: FileJson,
-      title: "OpenAPI 3.0 spec",
-      description:
-        "Download a machine-readable spec and import it into Postman, Insomnia, or any OpenAPI-compatible generator to scaffold clients in the language of your choice.",
-      ctaLabel: "Download openapi.json",
-      href: "/openapi.json",
-    },
-  ];
-
-  return (
-    <section id="developers" className="py-16 md:py-24 bg-white">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-12">
           <div
             className="inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-medium mb-4"
@@ -953,29 +747,31 @@ function DevelopersSection() {
               color: BRAND.greenDark,
             }}
           >
-            <Code2 className="h-3.5 w-3.5" />
-            Built for developers
+            <Database className="h-3.5 w-3.5" />
+            A platform under the ministry
           </div>
           <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-            Build on top of the platform
+            {JILMA_NAME}
           </h2>
-          <p className="text-lg text-gray-600">
-            Every dataset in {APP_NAME} is available over a documented REST API.
-            Pull animal records into your ERP, push RFID scans from your readers,
-            or sync production into your own analytics stack.
+          <p className="text-lg text-gray-600 mb-2">
+            {JILMA_FULL}
+          </p>
+          <p className="text-base text-gray-500 max-w-2xl mx-auto">
+            The digital backbone of the ministry&apos;s livestock transformation
+            agenda — registering animals, recording production, connecting
+            farmers to markets, and keeping every step traceable from birth to
+            sale.
           </p>
         </div>
 
-        {/* Three cards */}
-        <div className="grid md:grid-cols-3 gap-6">
-          {cards.map((c) => {
+        {/* Capabilities grid */}
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+          {capabilities.map((c) => {
             const Icon = c.icon;
             return (
-              <Link
+              <div
                 key={c.title}
-                href={c.href}
-                className="group relative flex flex-col rounded-2xl border bg-white p-6 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
-                style={{ borderColor: BRAND.border }}
+                className="group relative overflow-hidden rounded-2xl bg-white border border-gray-200 p-6 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
               >
                 <div
                   className="inline-flex p-3 rounded-xl mb-4"
@@ -989,124 +785,93 @@ function DevelopersSection() {
                 <h3 className="text-lg font-bold text-gray-900 mb-2">
                   {c.title}
                 </h3>
-                <p className="text-sm text-gray-600 leading-relaxed flex-1">
+                <p className="text-sm text-gray-600 leading-relaxed">
                   {c.description}
                 </p>
-                <div
-                  className="mt-4 inline-flex items-center gap-1 text-sm font-medium group-hover:gap-2 transition-all"
-                  style={{ color: BRAND.green }}
-                >
-                  {c.ctaLabel}
-                  <ArrowRight className="h-4 w-4" />
-                </div>
-              </Link>
+              </div>
             );
           })}
         </div>
 
-        {/* Code sample card */}
-        <div className="mt-10 grid lg:grid-cols-2 gap-6 items-center">
-          <div className="rounded-2xl border bg-white p-6" style={{ borderColor: BRAND.border }}>
-            <div className="flex items-center gap-2 mb-4">
-              <Terminal className="h-4 w-4" style={{ color: BRAND.green }} />
-              <span
-                className="text-xs font-semibold uppercase tracking-wider"
-                style={{ color: BRAND.grey }}
-              >
-                Quickstart
-              </span>
-            </div>
-            <p className="text-sm text-gray-600 mb-4">
-              Fetch an animal by any of its identifiers — RFID, NFC, visual tag,
-              brand, or microchip. The response is the same as the animal detail
-              page in the app.
-            </p>
-            <div
-              className="overflow-x-auto rounded-lg p-4 text-xs leading-relaxed font-mono"
-              style={{ backgroundColor: "#0f1a13", color: "#A7F3D0" }}
-            >
-              <div>
-                <span style={{ color: "#6EE7B7" }}>curl</span> \
-              </div>
-              <div className="ml-2">
-                https://jlms.com/api/v1/animals/by-tag/E28011706... \
-              </div>
-              <div className="ml-2">
-                -H{" "}
-                <span style={{ color: "#FCD34D" }}>
-                  &quot;Authorization: Bearer rdr_live_...&quot;
+        {/* CTA panel */}
+        <div
+          className="rounded-2xl border p-8 md:p-10"
+          style={{
+            backgroundColor: BRAND.greenLight,
+            borderColor: BRAND.greenTint,
+          }}
+        >
+          <div className="grid lg:grid-cols-2 gap-8 items-center">
+            <div>
+              <div className="flex items-center gap-2 mb-4">
+                <Shield
+                  className="h-5 w-5"
+                  style={{ color: BRAND.greenDark }}
+                />
+                <span
+                  className="text-sm font-semibold"
+                  style={{ color: BRAND.greenDark }}
+                >
+                  Built for the ministry&apos;s mandate
                 </span>
               </div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-4">
+                One platform. Every animal. Every record.
+              </h3>
+              <p className="text-sm text-gray-600 mb-6 leading-relaxed">
+                {JILMA_NAME} is the operational platform through which the
+                ministry delivers its digital traceability, animal health, and
+                market access programmes. It is tenant-isolated by default,
+                role-scoped across every workspace, and open to integrations
+                through a documented REST API.
+              </p>
+              <div className="space-y-2 text-sm">
+                {[
+                  "Tenant-isolated data — every query scoped to the owning workspace",
+                  "Role-based access across owners, staff, and field officers",
+                  "Scoped API keys for integrations and RFID ingestion",
+                  "OpenAPI 3.0 spec for client generation and contract testing",
+                ].map((t) => (
+                  <div
+                    key={t}
+                    className="flex items-center gap-2 text-gray-700"
+                  >
+                    <CheckCircle2
+                      className="h-4 w-4 shrink-0"
+                      style={{ color: BRAND.green }}
+                    />
+                    {t}
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-3">
+              <Link
+                href={JILMA_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Button
+                  size="lg"
+                  variant="primary"
+                  fullWidth
+                  className="group"
+                >
+                  Open JILMA
+                  <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                </Button>
+              </Link>
+              <Link href="/auth/sign-in">
+                <Button size="lg" variant="outline" fullWidth>
+                  Sign in to JILMA
+                </Button>
+              </Link>
+              <p className="text-xs text-gray-500 text-center mt-2">
+                {JILMA_URL.replace("https://", "")}
+              </p>
             </div>
           </div>
-
-          <div className="space-y-4">
-            <div className="flex items-start gap-3">
-              <Webhook
-                className="mt-0.5 h-5 w-5 flex-shrink-0"
-                style={{ color: BRAND.green }}
-              />
-              <div>
-                <h4 className="font-semibold text-gray-900">
-                  RFID &amp; NFC ingestion
-                </h4>
-                <p className="text-sm text-gray-600 mt-1">
-                  Point your readers at the ingest endpoint with a scoped key.
-                  Scans are matched to animals automatically and stored for
-                  audit.
-                </p>
-              </div>
-            </div>
-            <div className="flex items-start gap-3">
-              <Download
-                className="mt-0.5 h-5 w-5 flex-shrink-0"
-                style={{ color: BRAND.green }}
-              />
-              <div>
-                <h4 className="font-semibold text-gray-900">
-                  Consistent contracts
-                </h4>
-                <p className="text-sm text-gray-600 mt-1">
-                  Same JSON envelope across every endpoint. Same error shape.
-                  Same cursor pagination. No surprises between modules.
-                </p>
-              </div>
-            </div>
-            <div className="flex items-start gap-3">
-              <Shield
-                className="mt-0.5 h-5 w-5 flex-shrink-0"
-                style={{ color: BRAND.green }}
-              />
-              <div>
-                <h4 className="font-semibold text-gray-900">
-                  Tenant-scoped by default
-                </h4>
-                <p className="text-sm text-gray-600 mt-1">
-                  Every request is scoped to the tenant that owns the key. One
-                  key can never reach another tenant&apos;s data.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Primary CTA */}
-        <div className="mt-10 flex flex-wrap justify-center gap-4">
-          <Link href="/docs/api">
-            <Button
-              size="lg"
-              variant="primary"
-              className="min-w-[200px] group"
-            >
-              Read the API docs
-              <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-            </Button>
-          </Link>
-          <Link href="/dashboard/settings/api-keys">
-            <Button size="lg" variant="outline" className="min-w-[200px]">
-              Create an API key
-            </Button>
-          </Link>
         </div>
       </div>
     </section>
@@ -1114,65 +879,84 @@ function DevelopersSection() {
 }
 
 // ============================================================
-// TRUST
+// MANDATE
 // ============================================================
 
-function TrustSection() {
-  const points = [
-    {
-      icon: Shield,
-      title: "Tenant isolation",
-      body: "Every query is scoped to your tenant. Nothing crosses between organisations unless you explicitly affiliate.",
-    },
-    {
-      icon: Users,
-      title: "Role-based access",
-      body: "Owners, members, and field staff see different things. API keys carry explicit scopes so integrations can be read-only.",
-    },
-    {
-      icon: KeyRound,
-      title: "Scoped API keys",
-      body: "Every API key you issue carries only the scopes you grant it. Revoke a key without affecting the rest of the workspace.",
-    },
-    {
-      icon: BarChart3,
-      title: "Audit trail",
-      body: "Every state change is recorded — who did it, what changed, when. Exportable for compliance and internal review.",
-    },
-    {
-      icon: Layers,
-      title: "Consistent numbers",
-      body: "Reports, dashboards, and exports all draw from the same source. No reconciliation between screens.",
-    },
-    {
-      icon: FileJson,
-      title: "OpenAPI 3.0 spec",
-      body: "The full API surface is published as a machine-readable spec. Generate clients, mocks, and contract tests from it directly.",
-    },
-  ];
-
+function MandateSection() {
   return (
-    <section id="trust" className="py-16 md:py-24 bg-white">
+    <section id="mandate" className="py-16 md:py-24 bg-white">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          <div>
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-              Built for operations that get audited
+        <div className="grid lg:grid-cols-12 gap-12">
+          <div className="lg:col-span-5">
+            <div
+              className="inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-medium mb-4"
+              style={{
+                backgroundColor: BRAND.greenLight,
+                borderColor: BRAND.greenTint,
+                color: BRAND.greenDark,
+              }}
+            >
+              <Scale className="h-3.5 w-3.5" />
+              Statutory mandate
+            </div>
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
+              What the ministry is responsible for
             </h2>
-            <p className="text-lg text-gray-600 mb-8">
-              Whether you&apos;re a cooperative with 200 members or a research
-              institution tracking a study cohort, the data needs to hold up.
-              Every action is logged. Every scope is enforced. Every number
-              comes from the same place.
+            <p className="text-lg text-gray-600 mb-6">
+              The Ministry of Livestock Development was established to provide
+              policy direction, technical oversight, and public services for
+              the livestock sector in Jigawa State.
             </p>
+            <p className="text-base text-gray-600">
+              Its work spans animal health, production, breeding, ranching,
+              market infrastructure, and the regulation of livestock movement
+              and trade — with the goal of turning the state&apos;s large
+              livestock population into shared economic value.
+            </p>
+          </div>
 
-            <div className="space-y-4">
-              {points.map((p) => {
-                const Icon = p.icon;
+          <div className="lg:col-span-7">
+            <div className="grid sm:grid-cols-2 gap-4">
+              {[
+                {
+                  icon: FileText,
+                  title: "Policy formulation",
+                  body: "Developing and implementing livestock policies, strategies, and regulations for the state.",
+                },
+                {
+                  icon: Stethoscope,
+                  title: "Animal health services",
+                  body: "Preventing and controlling livestock diseases through veterinary clinics, vaccination, and surveillance.",
+                },
+                {
+                  icon: Dna,
+                  title: "Breeding and improvement",
+                  body: "Operating breeding centres and improvement programmes to raise productivity of local breeds.",
+                },
+                {
+                  icon: Warehouse,
+                  title: "Ranch development",
+                  body: "Planning, developing, and managing grazing reserves and modern ranches across the state.",
+                },
+                {
+                  icon: Store,
+                  title: "Market infrastructure",
+                  body: "Developing and regulating livestock markets, abattoirs, and processing facilities.",
+                },
+                {
+                  icon: Users,
+                  title: "Extension and training",
+                  body: "Training herders, farmers, and field staff in modern livestock management practices.",
+                },
+              ].map((item) => {
+                const Icon = item.icon;
                 return (
-                  <div key={p.title} className="flex items-start gap-4">
+                  <div
+                    key={item.title}
+                    className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm"
+                  >
                     <div
-                      className="flex h-10 w-10 items-center justify-center rounded-lg shrink-0"
+                      className="inline-flex p-2.5 rounded-lg mb-3"
                       style={{
                         backgroundColor: BRAND.greenLight,
                         color: BRAND.green,
@@ -1180,60 +964,15 @@ function TrustSection() {
                     >
                       <Icon className="h-5 w-5" />
                     </div>
-                    <div>
-                      <h3 className="font-semibold text-gray-900">
-                        {p.title}
-                      </h3>
-                      <p className="text-sm text-gray-600 mt-1">{p.body}</p>
-                    </div>
+                    <h3 className="text-sm font-bold text-gray-900 mb-1">
+                      {item.title}
+                    </h3>
+                    <p className="text-sm text-gray-600 leading-relaxed">
+                      {item.body}
+                    </p>
                   </div>
                 );
               })}
-            </div>
-          </div>
-
-          <div
-            className="rounded-2xl border p-8"
-            style={{
-              backgroundColor: BRAND.greenLight,
-              borderColor: BRAND.greenTint,
-            }}
-          >
-            <div className="flex items-center gap-2 mb-6">
-              <CheckCircle2
-                className="h-5 w-5"
-                style={{ color: BRAND.greenDark }}
-              />
-              <span
-                className="text-sm font-semibold"
-                style={{ color: BRAND.greenDark }}
-              >
-                Ready to run
-              </span>
-            </div>
-            <h3 className="text-2xl font-bold text-gray-900 mb-4">
-              Start with your workspace. Grow into a network.
-            </h3>
-            <p className="text-sm text-gray-600 mb-6">
-              Use it solo, or use it as the umbrella for your members. Add
-              modules as your operation grows. Leave the rest hidden until you
-              need it.
-            </p>
-            <div className="space-y-2 text-sm">
-              {[
-                "Self-registration for farmers and organisations",
-                "Role-scoped access across the whole workspace",
-                "Open REST API for integrations",
-                "Free to start — no card required",
-              ].map((t) => (
-                <div key={t} className="flex items-center gap-2 text-gray-700">
-                  <CheckCircle2
-                    className="h-4 w-4 shrink-0"
-                    style={{ color: BRAND.green }}
-                  />
-                  {t}
-                </div>
-              ))}
             </div>
           </div>
         </div>
@@ -1243,44 +982,294 @@ function TrustSection() {
 }
 
 // ============================================================
-// CTA
+// SERVICES / PROGRAMMES
 // ============================================================
 
-function CtaSection() {
+function ServicesSection() {
+  const services = [
+    {
+      icon: Warehouse,
+      title: "Cattle ranching",
+      description:
+        "Three modern ranches across the three senatorial districts — Sankara (Ringim), Kashamai (Kafin Hausa), and Kukar Mekiya (Kiyawa). Each covers 510 hectares and is designed for 3,000 households with pasture, water points, veterinary clinics, schools, and healthcare.",
+      color: "#1e3324",
+      tint: "#e9efe9",
+    },
+    {
+      icon: Dna,
+      title: "Breeding centres",
+      description:
+        "Reviving livestock improvement and breeding centres at Gumel, Birniwa, and Kazaure. The Gumel centre is being upgraded with perimeter fencing under the 2026 capital programme.",
+      color: "#1e3324",
+      tint: "#e9efe9",
+    },
+    {
+      icon: Stethoscope,
+      title: "Veterinary services",
+      description:
+        "Veterinary clinics in all 27 local government areas, seven zonal clinics, and a central referral veterinary centre in Dutse. Mobile veterinary services and vaccination programmes are being expanded alongside.",
+      color: "#2196f3",
+      tint: "#e8f2fc",
+    },
+    {
+      icon: Beef,
+      title: "Meat processing",
+      description:
+        "Zonal abattoirs and slaughter slabs across constituencies, with a pilot modern abattoir planned for Maigatari. The goal is to process beef, dairy, and leather locally instead of exporting live animals.",
+      color: "#f59e0b",
+      tint: "#fef5e6",
+    },
+    {
+      icon: Milk,
+      title: "Dairy development",
+      description:
+        "Sub-ranches attached to dairy and pastoral production. Local milk processing is a priority — Nigeria spent about $1.5 billion on milk imports in 2020, and Jigawa aims to capture part of that demand.",
+      color: "#10b981",
+      tint: "#e8f7f0",
+    },
+    {
+      icon: HandCoins,
+      title: "Women and youth empowerment",
+      description:
+        "The ministry supports livestock empowerment programmes for women and youths, including cattle and goat distribution schemes designed to build household income and create new smallholders.",
+      color: "#1e3324",
+      tint: "#e9efe9",
+    },
+    {
+      icon: GraduationCap,
+      title: "Training and retraining",
+      description:
+        "The ministry has competent veterinary doctors but needs to train and retrain middle and lower cadre staff to staff the expanding network of clinics and ranches.",
+      color: "#9c27b0",
+      tint: "#f3e8f8",
+    },
+    {
+      icon: HeartPulse,
+      title: "Farmer-herder peace",
+      description:
+        "Organised ranching is the ministry's primary strategy for reducing clashes between farmers and herders. By providing settled, well-equipped grazing areas, the ministry aims to reduce indiscriminate cattle movement and crop destruction.",
+      color: "#6366f1",
+      tint: "#eef0ff",
+    },
+    {
+      icon: Store,
+      title: "Maigatari market",
+      description:
+        "Established in 1929, Maigatari International Livestock Market spans about 40 hectares and trades an estimated ₦7 billion weekly. The ministry is working with federal partners to transform it into a modern processing and export hub.",
+      color: "#1e3324",
+      tint: "#e9efe9",
+    },
+  ];
+
   return (
     <section
+      id="services"
       className="py-16 md:py-24"
-      style={{ backgroundColor: BRAND.greenDark }}
+      style={{ backgroundColor: BRAND.greyLight }}
     >
-      <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center">
-        <TrendingUp
-          className="h-10 w-10 mx-auto mb-4"
-          style={{ color: BRAND.greenTint }}
-        />
-        <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-          Give every animal a real record
-        </h2>
-        <p className="text-lg text-white/80 mb-8 max-w-2xl mx-auto">
-          Create an account, add your first farm, and register your animals in
-          under ten minutes.
-        </p>
-        <div className="flex flex-wrap justify-center gap-4">
-          <Link href="/signup">
-            <Button size="lg" variant="white" className="min-w-[180px] group">
-              Create an account
-              <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-            </Button>
-          </Link>
-          <Link href="/login">
-            <Button
-              size="lg"
-              variant="outline"
-              className="min-w-[180px]"
-              style={{ borderColor: BRAND.white, color: BRAND.white }}
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="text-center max-w-3xl mx-auto mb-12">
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+            Programmes and services
+          </h2>
+          <p className="text-lg text-gray-600">
+            Nine priority areas through which the ministry delivers on its
+            mandate to the people of Jigawa State.
+          </p>
+        </div>
+
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {services.map((s) => {
+            const Icon = s.icon;
+            return (
+              <div
+                key={s.title}
+                className="group relative overflow-hidden rounded-2xl bg-white border border-gray-200 p-6 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
+              >
+                <div
+                  className="inline-flex p-3 rounded-xl mb-4"
+                  style={{ backgroundColor: s.tint, color: s.color }}
+                >
+                  <Icon className="h-6 w-6" />
+                </div>
+                <h3 className="text-lg font-bold text-gray-900 mb-2">
+                  {s.title}
+                </h3>
+                <p className="text-sm text-gray-600 leading-relaxed">
+                  {s.description}
+                </p>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ============================================================
+// RANCHES
+// ============================================================
+
+function RanchesSection() {
+  const ranches = [
+    {
+      name: "Sankara Grazing Reserve",
+      lga: "Ringim",
+      status: "Pilot",
+      detail:
+        "510 hectares, designed for 3,000 households. Pasture, water points, veterinary clinic, school, and market access.",
+    },
+    {
+      name: "Kashamai Grazing Reserve",
+      lga: "Kafin Hausa",
+      status: "Pilot",
+      detail:
+        "510 hectares, designed for 3,000 households. Part of the ₦4.5bn ranch project within the ₦17.2bn 2026 livestock budget.",
+    },
+    {
+      name: "Kukar Mekiya",
+      lga: "Kiyawa",
+      status: "Pilot",
+      detail:
+        "510 hectares, designed for 3,000 households. One of three ranches spanning the state's three senatorial districts.",
+    },
+  ];
+
+  return (
+    <section id="ranches" className="py-16 md:py-24 bg-white">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="text-center max-w-3xl mx-auto mb-12">
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+            Three ranches, three senatorial districts
+          </h2>
+          <p className="text-lg text-gray-600">
+            The ₦4.5 billion ranch project is the ministry&apos;s flagship
+            intervention — designed to settle herders, improve animal welfare,
+            and reduce farmer-herder conflict.
+          </p>
+        </div>
+
+        <div className="grid md:grid-cols-3 gap-6">
+          {ranches.map((r) => (
+            <div
+              key={r.name}
+              className="rounded-2xl bg-white border border-gray-200 p-6 shadow-sm"
             >
-              Sign in
-            </Button>
-          </Link>
+              <div
+                className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[10px] font-semibold uppercase tracking-wider mb-4"
+                style={{
+                  backgroundColor: BRAND.greenLight,
+                  color: BRAND.greenDark,
+                }}
+              >
+                <Warehouse className="h-3 w-3" />
+                {r.status}
+              </div>
+              <h3 className="text-lg font-bold text-gray-900 mb-1">
+                {r.name}
+              </h3>
+              <p className="text-sm font-medium text-gray-500 mb-3">
+                {r.lga} LGA
+              </p>
+              <p className="text-sm text-gray-600 leading-relaxed">
+                {r.detail}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-10 rounded-2xl bg-white border border-gray-200 p-6 max-w-3xl mx-auto">
+          <div className="flex items-start gap-3">
+            <CheckCircle2
+              className="h-5 w-5 shrink-0 mt-0.5"
+              style={{ color: BRAND.green }}
+            />
+            <div>
+              <h4 className="font-semibold text-gray-900 mb-1">
+                What each ranch includes
+              </h4>
+              <p className="text-sm text-gray-600">
+                High-quality feed and pasture, water points, veterinary
+                clinics, livestock markets, schools for children, healthcare
+                facilities, and electricity — designed as complete settlements
+                for pastoralist households, not just grazing land.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ============================================================
+// NEWS
+// ============================================================
+
+function NewsSection() {
+  const news = [
+    {
+      date: "2026",
+      title: "Ministry presents ₦17.2 billion 2026 budget proposal",
+      excerpt:
+        "The proposed budget prioritises ranching, breeding centres, veterinary services, and the Maigatari processing hub.",
+    },
+    {
+      date: "2026",
+      title: "Three ranches underway across the senatorial districts",
+      excerpt:
+        "Sankara, Kashamai, and Kukar Mekiya ranches are designed to accommodate 3,000 households each with full support infrastructure.",
+    },
+    {
+      date: "2026",
+      title: "Women and youth livestock empowerment programme",
+      excerpt:
+        "Bullocks, heifers, and goats distributed to women and youth beneficiaries as part of the state's livestock empowerment drive.",
+    },
+  ];
+
+  return (
+    <section
+      id="news"
+      className="py-16 md:py-24"
+      style={{ backgroundColor: BRAND.greyLight }}
+    >
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="text-center max-w-3xl mx-auto mb-12">
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+            Latest news and updates
+          </h2>
+          <p className="text-lg text-gray-600">
+            Announcements, press releases, and programme updates from the
+            ministry.
+          </p>
+        </div>
+
+        <div className="grid md:grid-cols-3 gap-6">
+          {news.map((n, i) => (
+            <article
+              key={i}
+              className="rounded-2xl bg-white border border-gray-200 p-6 shadow-sm hover:shadow-lg transition-all duration-300"
+            >
+              <div
+                className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[10px] font-semibold uppercase tracking-wider mb-4"
+                style={{
+                  backgroundColor: BRAND.greenLight,
+                  color: BRAND.greenDark,
+                }}
+              >
+                <Megaphone className="h-3 w-3" />
+                {n.date}
+              </div>
+              <h3 className="text-base font-bold text-gray-900 mb-2 leading-snug">
+                {n.title}
+              </h3>
+              <p className="text-sm text-gray-600 leading-relaxed">
+                {n.excerpt}
+              </p>
+            </article>
+          ))}
         </div>
       </div>
     </section>
@@ -1300,69 +1289,78 @@ function Footer() {
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid md:grid-cols-4 gap-8">
-          <div>
-            <div className="flex items-center space-x-2 mb-4">
-              <BrandMark size={32} />
-              <h3 className="text-lg font-bold text-white">{APP_NAME}</h3>
+          <div className="md:col-span-1">
+            <div className="flex items-center space-x-3 mb-4">
+              <BrandMark size={36} />
+              <div className="flex flex-col leading-tight">
+                <span className="text-sm font-bold text-white">
+                  Jigawa State
+                </span>
+                <span className="text-[10px] font-medium uppercase tracking-wider text-gray-400">
+                  Ministry of Livestock Development
+                </span>
+              </div>
             </div>
-            <p className="text-gray-400 text-sm">{APP_TAGLINE}.</p>
-            <p className="text-gray-400 text-sm mt-2">{APP_FULL_NAME}</p>
+            <p className="text-gray-400 text-sm leading-relaxed">
+              Building a modern livestock economy for Jigawa State — through
+              ranching, breeding, veterinary services, and the development of
+              the livestock value chain.
+            </p>
           </div>
 
           <div>
-            <h4 className="text-white font-semibold mb-4">Product</h4>
+            <h4 className="text-white font-semibold mb-4">Ministry</h4>
             <ul className="space-y-2 text-sm">
               <li>
-                <Link href="#features" className="hover:text-white">
-                  Features
+                <Link href="#mandate" className="hover:text-white">
+                  Mandate
                 </Link>
               </li>
               <li>
-                <Link href="#how" className="hover:text-white">
-                  How it works
+                <Link href="#jilma" className="hover:text-white">
+                  JILMA
                 </Link>
               </li>
               <li>
-                <Link href="#trust" className="hover:text-white">
-                  Security
+                <Link href="#services" className="hover:text-white">
+                  Programmes & services
+                </Link>
+              </li>
+              <li>
+                <Link href="#ranches" className="hover:text-white">
+                  Ranches
                 </Link>
               </li>
             </ul>
           </div>
 
           <div>
-            <h4 className="text-white font-semibold mb-4">Resources</h4>
+            <h4 className="text-white font-semibold mb-4">Quick links</h4>
             <ul className="space-y-2 text-sm">
               <li>
-                <Link href="/login" className="hover:text-white">
-                  Sign in
-                </Link>
-              </li>
-              <li>
-                <Link href="/signup" className="hover:text-white">
-                  Sign up
-                </Link>
-              </li>
-              <li>
                 <Link
-                  href={APP_DEVELOPER_URL}
+                  href={JILMA_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="hover:text-white inline-flex items-center gap-1"
                 >
-                  Developers
-                  <Code2 className="h-3 w-3" />
+                  Open JILMA
+                  <ArrowRight className="h-3 w-3" />
                 </Link>
               </li>
               <li>
-                <Link href="/docs/api" className="hover:text-white">
-                  API reference
+                <Link href="#services" className="hover:text-white">
+                  Veterinary clinics
                 </Link>
               </li>
               <li>
-                <Link
-                  href={SYSTEM_CONFIG.supportUrl ?? "/support"}
-                  className="hover:text-white"
-                >
-                  Support
+                <Link href="#services" className="hover:text-white">
+                  Maigatari market
+                </Link>
+              </li>
+              <li>
+                <Link href="#contact" className="hover:text-white">
+                  Contact
                 </Link>
               </li>
             </ul>
@@ -1376,7 +1374,19 @@ function Footer() {
                   className="h-4 w-4 mt-0.5 shrink-0"
                   style={{ color: BRAND.greenTint }}
                 />
-                <span className="text-gray-400">Jigawa State, Nigeria</span>
+                <span className="text-gray-400">{APP_ADDRESS}</span>
+              </li>
+              {/* <li className="flex items-center gap-2">
+                <Phone
+                  className="h-4 w-4 shrink-0"
+                  style={{ color: BRAND.greenTint }}
+                />
+                <a
+                  href={`tel:${APP_PHONE.replace(/\s/g, "")}`}
+                  className="text-gray-400 hover:text-white"
+                >
+                  {APP_PHONE}
+                </a>
               </li>
               <li className="flex items-center gap-2">
                 <Mail
@@ -1389,12 +1399,11 @@ function Footer() {
                 >
                   {APP_SUPPORT_EMAIL}
                 </a>
-              </li>
+              </li> */}
             </ul>
           </div>
         </div>
 
-        {/* NITDA / RegDIIP credit — required on every page footer */}
         <div className="mt-10 flex justify-center">
           <p className="text-xs text-center tracking-wide text-gray-400">
             Supported by{" "}
@@ -1410,16 +1419,10 @@ function Footer() {
             © {new Date().getFullYear()} {APP_FULL_NAME}. All rights reserved.
           </p>
           <div className="flex space-x-4 text-sm">
-            <Link
-              href={SYSTEM_CONFIG.termsUrl ?? "/terms"}
-              className="text-gray-400 hover:text-white"
-            >
+            <Link href="" className="text-gray-400 hover:text-white">
               Terms
             </Link>
-            <Link
-              href={SYSTEM_CONFIG.privacyUrl ?? "/privacy"}
-              className="text-gray-400 hover:text-white"
-            >
+            <Link href="" className="text-gray-400 hover:text-white">
               Privacy
             </Link>
           </div>
@@ -1460,17 +1463,18 @@ function ScrollToTop() {
 // PAGE
 // ============================================================
 
-export default function LandingPage() {
+export default function MinistryLandingPage() {
   return (
     <>
+      <GovernmentBanner />
       <Header />
       <main className="min-h-screen">
         <HeroSection />
-        <FeaturesSection />
-        <HowItWorksSection />
-        <DevelopersSection />
-        <TrustSection />
-        {/* <CtaSection /> */}
+        <MandateSection />
+        <ServicesSection />
+        {/* <RanchesSection /> */}
+         <JilmaSection />
+        {/* <NewsSection /> */}
       </main>
       <Footer />
       <ScrollToTop />

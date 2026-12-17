@@ -1,9 +1,9 @@
 export const SEO_CONFIG = {
   description:
-    "The official livestock registry for Jigawa State — built for farmers, organisations, and researchers.",
-  fullName: "Jigawa State Livestock Management System",
-  name: "JILMA",
-  slogan: "Transforming Livstock Management Through Digital Innovation",
+    "The official Jigawa State Ministry of Livestock Development.",
+  fullName: "Jigawa State Ministry of Livestock Development.",
+  name: "Jigawa State Ministry of Livestock Development.",
+  slogan: "Building a modern livestock economy for Jigawa State",
 };
 
 export const SYSTEM_CONFIG = {
